@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Game IPA</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="h-screen w-screen bg-gradient-to-br from-green-200 to-sky-200">
+
+<!-- ================= MUSIK LATAR ================= -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TOMBOL MUSIK -->
+<button onclick="toggleMusic()"
+  class="fixed bottom-4 right-4 bg-green-600 text-white
+         px-4 py-2 rounded-full shadow-lg z-50">
+  🔊
+</button>
+<!-- ================================================= -->
+
+<div class="w-full h-full bg-white p-6 text-center
+            sm:max-w-lg sm:mx-auto sm:rounded-2xl sm:shadow-lg">
+
+  <h1 class="text-3xl font-bold text-green-700">🏠 Game IPA</h1>
+
+  <p id="welcome" class="my-4 text-gray-600"></p>
+
+  <div class="grid grid-cols-2 gap-4 mt-6">
+
+    <button onclick="goMateri()"
+      class="bg-yellow-400 p-4 rounded-xl font-bold">
+      📘 Materi IPA
+    </button>
+
+    <button onclick="goProfil()"
+      class="bg-blue-400 p-4 rounded-xl font-bold">
+      👤 Profil
+    </button>
+
+    <button onclick="goGame()"
+      class="bg-purple-500 text-white p-4 rounded-xl col-span-2">
+      🎮 Mulai Game
+    </button>
+
+  </div>
+
+  <!-- LOGOUT -->
+  <button onclick="logout()" class="mt-8 text-red-500 font-semibold">
+    Keluar
+  </button>
+
+</div>
+
+<script>
+/* ================= CEK LOGIN ================= */
+const nama = localStorage.getItem("nama");
+if (!nama) {
+  location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText =
+  "Halo, " + nama + "! Selamat belajar 🌱";
+
+/* ================= MUSIK (ANTI AUTOPLAY BLOCK) ================= */
+const music = document.getElementById("bgMusic");
+music.volume = 0.4;
+
+// default musik ON
+if (!localStorage.getItem("music")) {
+  localStorage.setItem("music", "on");
+}
+
+// ▶️ mainkan musik SETELAH interaksi pertama user
+document.addEventListener("click", function autoPlayOnce() {
+  if (localStorage.getItem("music") === "on") {
+    music.play().catch(()=>{});
+  }
+  document.removeEventListener("click", autoPlayOnce);
+});
+
+// tombol ON / OFF
+function toggleMusic(){
+  if (music.paused) {
+    music.play().catch(()=>{});
+    localStorage.setItem("music", "on");
+  } else {
+    music.pause();
+    localStorage.setItem("music", "off");
+  }
+}
+
+/* ================= NAVIGASI ================= */
+function goGame(){
+  location.href = "game.html";
+}
+
+function goMateri(){
+  location.href = "materi.html";
+}
+
+function goProfil(){
+  location.href = "profil.html";
+}
+
+/* ================= LOGOUT ================= */
+function logout(){
+  localStorage.removeItem("nama");
+  localStorage.setItem("music", "off");
+  location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
